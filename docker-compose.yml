@@ -1,0 +1,60 @@
+version: "3.8"
+
+# ForgeRock AM 7.x Development Environment
+# NOTE: Requires a valid ForgeRock backstage.forgerock.com account to pull images.
+# Register free at: https://backstage.forgerock.com/
+#
+# Full tutorial: https://iamdevbox.com/posts/deep-dive-into-forgerock-am-scripted-decision-node-debugging-and-development-best-practices/
+
+services:
+  openam:
+    image: gcr.io/forgerock-io/am/pit1:7.4.0
+    container_name: openam
+    hostname: openam.corp.example.com
+    ports:
+      - "8080:8080"
+    environment:
+      - CATALINA_OPTS=-Xmx2g -Xms1g
+      - AM_CONTAINER_JVM_ARGS=-Xmx2g
+    volumes:
+      - openam-data:/root/openam
+    networks:
+      - forgerock
+
+  userstore:
+    image: gcr.io/forgerock-io/ds/pit1:7.4.0
+    container_name: userstore
+    hostname: userstore.corp.example.com
+    ports:
+      - "1389:1389"
+      - "1636:1636"
+    environment:
+      - DS_SET_UID_ADMIN_AND_MONITOR_PASSWORDS=true
+      - DS_BOOTSTRAP_REPLICATION_ADMINUID=admin
+      - DS_BOOTSTRAP_REPLICATION_ADMINPWD=password
+    command:
+      - start-ds
+      - --profile
+      - am-config
+      - --profile
+      - am-cts
+      - --profile
+      - am-identity-store
+      - --set
+      - am-config/amConfigAdminPassword:password
+      - --set
+      - am-identity-store/amIdentityStoreAdminPassword:password
+      - --set
+      - am-cts/tokenExpirationPolicy:no-claims
+    volumes:
+      - ds-data:/opt/opendj/data
+    networks:
+      - forgerock
+
+volumes:
+  openam-data:
+  ds-data:
+
+networks:
+  forgerock:
+    driver: bridge

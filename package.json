@@ -1,0 +1,29 @@
+{
+  "name": "forgerock-am-scripted-decisions",
+  "version": "1.0.0",
+  "description": "Production-ready Scripted Decision Node scripts for ForgeRock AM 7.x",
+  "scripts": {
+    "test": "jest --coverage"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["**/tests/**/*.test.js"]
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IAMDevBox/forgerock-am-scripted-decisions.git"
+  },
+  "keywords": [
+    "forgerock",
+    "forgerock-am",
+    "scripted-decision-node",
+    "authentication-tree",
+    "identity-management",
+    "iam",
+    "access-management"
+  ]
+}
